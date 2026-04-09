@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Sawariya Light Decoration</title>
+  <style>
+    body {font-family: Arial; margin:0; background:#f4f4f4;}
+    header {background:linear-gradient(45deg,#ff9800,#ff5722); color:white; padding:20px; text-align:center;}
+    nav {background:#222; padding:12px; text-align:center; position:sticky; top:0;}
+    nav a {color:white; margin:10px; text-decoration:none; font-weight:bold;}
+    .container {padding:20px;}
+    .gallery {display:flex; flex-wrap:wrap; justify-content:center; gap:10px;}
+    .gallery img, .gallery video {width:100%; max-width:280px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+    .card {background:white; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); margin:10px auto; max-width:500px;}
+    input, textarea {width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;}
+    button {background:#ff5722; color:white; border:none; padding:12px; cursor:pointer; width:100%; border-radius:8px; font-size:16px;}
+    button:hover {background:#e64a19;}
+    .whatsapp-btn {display:block; text-align:center; background:#25D366; color:white; padding:15px; margin-top:10px; border-radius:10px; text-decoration:none; font-weight:bold;}
+    .map {width:100%; height:300px; border:0; border-radius:12px;}
+    footer {background:#222; color:white; text-align:center; padding:15px; margin-top:20px;}
+  </style>
+</head>
+<body><header>
+  <h1>Shree Sawariya Light Decoration</h1>
+  <p>Wedding | Events | Party Lighting</p>
+</header><nav>
+  <a href="#home">Home</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#booking">Booking</a>
+  <a href="#location">Location</a>
+</nav><div class="container" id="home">
+  <div class="card">
+    <h2>Welcome</h2>
+    <p>Best light decoration service for wedding, party aur events. Aap hamara kaam dekh kar direct WhatsApp se booking kar sakte hain.</p>
+  </div>
+</div><div class="container" id="gallery">
+  <h2 style="text-align:center;">Our Work</h2>
+  <div class="gallery" id="galleryContainer"></div>
+  <div class="card">
+    <h3>Add Your Work (Admin)</h3>
+    <input type="file" id="fileInput" accept="image/*,video/*">
+    <button onclick="addMedia()">Upload Photo/Video</button>
+  </div>
+</div><div class="container" id="booking">
+  <div class="card">
+    <h2>Book Now</h2>
+    <form onsubmit="sendToWhatsApp(); return false;">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <textarea id="details" placeholder="Event Details (Date, Location, Type)"></textarea>
+      <button type="submit">Send Booking on WhatsApp</button>
+    </form>
+    <a class="whatsapp-btn" href="https://wa.me/919644397358" target="_blank">📞 Direct WhatsApp Chat</a>
+  </div>
+</div><div class="container" id="location">
+  <div class="card">
+    <h2>Our Location</h2>
+    <iframe class="map" src="https://maps.google.com/maps?q=india&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+  </div>
+</div><footer>
+  <p>Contact: 9644397358 | 8461062070</p>
+</footer><script>
+function sendToWhatsApp() {
+  var name = document.getElementById('name').value;
+  var phone = document.getElementById('phone').value;
+  var details = document.getElementById('details').value;
+
+  var message = "New Booking Request:%0A" +
+                "Name: " + name + "%0A" +
+                "Phone: " + phone + "%0A" +
+                "Details: " + details;
+
+  var whatsappURL = "https://wa.me/919644397358?text=" + message;
+  window.open(whatsappURL, '_blank');
+}
+
+function addMedia() {
+  const fileInput = document.getElementById('fileInput');
+  const file = fileInput.files[0];
+  if (!file) return;
+
+  const url = URL.createObjectURL(file);
+  const container = document.getElementById('galleryContainer');
+
+  if (file.type.startsWith('image')) {
+    const img = document.createElement('img');
+    img.src = url;
+    container.appendChild(img);
+  } else if (file.type.startsWith('video')) {
+    const video = document.createElement('video');
+    video.src = url;
+    video.controls = true;
+    container.appendChild(video);
+  }
+}
+</script></body>
+</html>
